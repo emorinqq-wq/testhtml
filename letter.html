@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Письмо для тебя</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(180, 70, 130, 0.35), transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(120, 40, 100, 0.4), transparent 60%),
+      linear-gradient(160deg, #14081f 0%, #2a1138 45%, #4a1c46 75%, #6e2a55 100%);
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    overflow-x: hidden;
+    position: relative;
+    color: #fbe3ee;
+  }
+
+  #falling-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .falling-item {
+    position: absolute;
+    top: -20vh;
+    will-change: transform;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-20vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    100% { transform: translateY(120vh) rotate(360deg); opacity: 0; }
+  }
+
+  .letter {
+    position: relative;
+    z-index: 2;
+    max-width: 660px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 190, 220, 0.22);
+    border-radius: 26px;
+    padding: 60px 48px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 56px rgba(80, 10, 55, 0.45), inset 0 0 50px rgba(255, 150, 200, 0.04);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: rise 1.4s ease 0.3s forwards;
+  }
+
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .top-anim {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 26px;
+    opacity: 0;
+    transform: scale(0.82);
+    animation: appear 1.8s ease 0.15s forwards;
+  }
+
+  @keyframes appear {
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .letter h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    color: #ffe1ef;
+    font-size: clamp(1.8rem, 5.5vw, 2.4rem);
+    text-align: center;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    text-shadow: 0 0 28px rgba(255, 130, 185, 0.55);
+  }
+
+  .divider {
+    width: 100px;
+    height: 1px;
+    margin: 0 auto 36px;
+    background: linear-gradient(90deg, transparent, rgba(255, 160, 200, 0.7), transparent);
+    opacity: 0;
+    animation: fadeIn 1.8s ease 0.9s forwards;
+  }
+
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .letter p {
+    font-family: 'Cormorant Garamond', serif;
+    color: #f7dbe8;
+    font-size: clamp(1.12rem, 2.9vw, 1.3rem);
+    line-height: 1.95;
+    margin-bottom: 22px;
+  }
+
+  .letter p:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .back {
+    display: block;
+    margin: 46px auto 0;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ff9ec8;
+    text-decoration: none;
+    transition: color 0.3s ease, letter-spacing 0.3s ease;
+  }
+  .back:hover {
+    color: #ffd9ec;
+    letter-spacing: 3px;
+  }
+</style>
+</head>
+<body>
+
+<div id="falling-layer"></div>
+
+<div class="letter">
+  <div class="top-anim" id="top-anim"></div>
+  <h2>Для тебя</h2>
+  <div class="divider"></div>
+  <p>Вика, ты даже не представляешь, насколько сильно я тебя люблю. Каждое утро я просыпаюсь и первым делом думаю о тебе и улыбаюсь, потому что ты есть в моей жизни.</p>
+  <p>Ты стала для меня самым близким и родным человеком. Я хочу, чтобы ты знала: я всегда рядом и никогда не оставлю тебя в трудную минуту. Ты моя самая лучшая и самая красивая девочка на свете.</p>
+  <p>Я люблю тебя за твой характер, за твою искренность, за то, что ты умеешь быть настоящей, и за то, что ты выбрала именно меня. Я ценю каждую минуту, проведённую с тобой, каждое твоё сообщение, каждый твой смешной стикер. Ты делаешь мою жизнь ярче и счастливее.</p>
+  <p>Я обещаю, что буду беречь тебя и заботиться о тебе, чтобы ты всегда чувствовала себя любимой и защищённой. Я хочу, чтобы мы были вместе несмотря ни на какие расстояния и преграды. Ты — моё самое большое счастье и моя самая светлая мечта.</p>
+  <p>Я очень сильно тебя люблю и буду любить всегда. Обнимаю тебя крепко и целую каждую частичку тебя, моя любимая.</p>
+  <a class="back" href="index.html">← вернуться</a>
+</div>
+
+<script>
+  const ANIMS = [
+    "https://raw.githubusercontent.com/emorinqq-wq/testhtml/refs/heads/main/test.json",
+    "https://raw.githubusercontent.com/emorinqq-wq/testhtml/refs/heads/main/testtwo.json",
+    "https://raw.githubusercontent.com/emorinqq-wq/testhtml/refs/heads/main/testthree.json"
+  ];
+  const TOP_ANIM = "https://raw.githubusercontent.com/emorinqq-wq/testhtml/refs/heads/main/testfour.json";
+
+  const cache = {};
+  let cacheReady = 0;
+  ANIMS.forEach((url) => {
+    fetch(url).then(r => r.json()).then(data => {
+      cache[url] = data;
+      cacheReady++;
+    }).catch(() => {});
+  });
+
+  // Верхняя анимация
+  fetch(TOP_ANIM).then(r => r.json()).then(data => {
+    lottie.loadAnimation({
+      container: document.getElementById('top-anim'),
+      renderer: 'svg',
+      loop: true,
+      autoplay: true,
+      animationData: data
+    });
+  }).catch(() => {});
+
+  const MAX_FALLING = 12;
+  let fallingCount = 0;
+
+  function spawnFalling() {
+    if (fallingCount >= MAX_FALLING) return;
+    if (cacheReady === 0) return;
+
+    const url = ANIMS[Math.floor(Math.random() * ANIMS.length)];
+    if (!cache[url]) return;
+
+    const el = document.createElement('div');
+    el.className = 'falling-item';
+
+    const size = 40 + Math.random() * 50;
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.left = Math.random() * 95 + 'vw';
+    el.style.animationDuration = (8 + Math.random() * 6) + 's';
+    el.style.animationDelay = (Math.random() * 2) + 's';
+
+    document.getElementById('falling-layer').appendChild(el);
+    fallingCount++;
+
+    const anim = lottie.loadAnimation({
+      container: el,
+      renderer: 'canvas',
+      loop: true,
+      autoplay: true,
+      animationData: cache[url]
+    });
+
+    const life = 15000 + Math.random() * 4000;
+    setTimeout(() => {
+      anim.destroy();
+      el.remove();
+      fallingCount--;
+    }, life);
+  }
+
+  for (let i = 0; i < 4; i++) setTimeout(spawnFalling, i * 600);
+  setInterval(spawnFalling, 1400);
+</script>
+
+</body>
+</html>
